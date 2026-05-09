@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Authentication</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>User Authentication</h1>
+
+    <!-- Register Form -->
+    <div class="card">
+      <h2>Register</h2>
+
+      <form id="registerForm">
+
+        <input type="text" id="regUsername" placeholder="Username" required>
+
+        <input type="email" id="regEmail" placeholder="Email" required>
+
+        <input type="password" id="regPassword" placeholder="Password" required>
+
+        <button type="submit">Register</button>
+
+      </form>
+    </div>
+
+
+    <!-- Login Form -->
+    <div class="card">
+      <h2>Login</h2>
+
+      <form id="loginForm">
+
+        <input type="email" id="loginEmail" placeholder="Email" required>
+
+        <input type="password" id="loginPassword" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+
+    // Register User
+    document.getElementById("registerForm")
+    .addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const username = document.getElementById("regUsername").value;
+      const email = document.getElementById("regEmail").value;
+      const password = document.getElementById("regPassword").value;
+
+      const response = await fetch("http://localhost:3000/register", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          username,
+          email,
+          password
+        })
+
+      });
+
+      const data = await response.json();
+
+      alert(data.message);
+
+    });
+
+
+    // Login User
+    document.getElementById("loginForm")
+    .addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const response = await fetch("http://localhost:3000/login", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email,
+          password
+        })
+
+      });
+
+      const data = await response.json();
+
+      if (data.token) {
+
+        localStorage.setItem("token", data.token);
+
+        alert("Login Successful");
+
+      } else {
+
+        alert(data.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
